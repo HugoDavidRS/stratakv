@@ -8,9 +8,9 @@ LevelDB y RocksDB.
 
 ## Estado
 
-- [ ] Codificación binaria, CRC32C y archivos multiplataforma
-- [ ] Memtable sobre skiplist concurrente
-- [ ] Registro de escritura anticipada (WAL) y lotes atómicos
+- [x] Codificación binaria, CRC32C y archivos multiplataforma
+- [x] Memtable sobre skiplist concurrente
+- [x] Registro de escritura anticipada (WAL) y lotes atómicos
 - [ ] SSTables con filtro de Bloom y caché de bloques
 - [ ] Motor completo: flush, compactación por niveles y recuperación
 - [ ] Benchmarks
