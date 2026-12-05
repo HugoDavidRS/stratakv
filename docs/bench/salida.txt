@@ -1,0 +1,14 @@
+stratakv-bench  claves: 1000000  valor: 100 B  hilos de lectura: 1  sync: no
+prueba              ops/s       MB/s   prom µs    p50 µs    p99 µs  p99.9 µs
+fillseq            609400       67.4       1.31       0.69       2.29      15.54
+fillrandom         275543       30.5       2.24       0.88       2.74      20.09
+overwrite          209033       23.1       2.95       0.91       3.37      21.12
+readrandom         202066       22.4       4.82       3.10      10.66      34.15
+readhot           1322276      146.3       0.67       0.63       1.02       7.61
+readmissing       2015759        0.0       0.40       0.31       2.64       9.83
+readseq           5354621      592.4       0.19          -          -          -
+
+amplificación de escritura: 5.97  (WAL 265.1 MB, flush 209.5 MB, compactación 880.8 MB)
+caché de bloques: 70.2 % de aciertos  ·  lecturas evitadas por Bloom: 4338530
+niveles:  L0=1 archivos/2.7 MB  L1=4 archivos/8.1 MB  L2=49 archivos/99.7 MB  L3=2 archivos/4.1 MB
+resultados guardados en docs/bench/resultados.csv
