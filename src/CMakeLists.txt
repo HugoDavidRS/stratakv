@@ -15,6 +15,8 @@ add_library(stratakv
   table/table.cc
   table/table_builder.cc
   db/merging_iterator.cc
+  db/table_cache.cc
+  db/version.cc
   db/write_batch.cc
 )
 add_library(stratakv::stratakv ALIAS stratakv)
