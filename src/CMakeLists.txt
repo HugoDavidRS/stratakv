@@ -5,6 +5,8 @@ add_library(stratakv
   util/file.cc
   util/status.cc
   memtable/memtable.cc
+  wal/log_reader.cc
+  wal/log_writer.cc
 )
 add_library(stratakv::stratakv ALIAS stratakv)
 
