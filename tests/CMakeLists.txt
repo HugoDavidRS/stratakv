@@ -29,9 +29,12 @@ add_executable(stratakv_tests
   compaction_test.cc
   concurrency_test.cc
   model_test.cc
+  resp_test.cc
+  commands_test.cc
+  server_test.cc
 )
 target_include_directories(stratakv_tests PRIVATE ${PROJECT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(stratakv_tests PRIVATE stratakv GTest::gtest_main stratakv_warnings)
+target_link_libraries(stratakv_tests PRIVATE stratakv stratakv_server GTest::gtest_main stratakv_warnings)
 
 include(GoogleTest)
 gtest_discover_tests(stratakv_tests DISCOVERY_TIMEOUT 60)

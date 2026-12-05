@@ -14,7 +14,7 @@ LevelDB y RocksDB.
 - [x] SSTables con filtro de Bloom y caché de bloques
 - [x] Motor completo: flush, compactación por niveles y recuperación
 - [x] Benchmarks
-- [ ] Servidor compatible con redis-cli (RESP2)
+- [x] Servidor compatible con redis-cli (RESP2)
 
 ## Compilar y probar
 
@@ -47,6 +47,15 @@ s = db->Get({}, "clave", &valor);
 
 1 000 000 de claves de 16 B con valores de 100 B, un hilo. Linux x86-64,
 4 vCPU, GCC 13, Release. Detalle en [docs/bench/salida.txt](docs/bench/salida.txt).
+
+## Servidor
+
+```powershell
+.\build\debug\tools\stratakv-server --dir datos --port 6380
+.\build\debug\tools\stratakv-cli
+```
+
+También funciona con `redis-cli -p 6380`.
 
 ## Licencia
 

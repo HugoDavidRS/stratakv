@@ -3,6 +3,14 @@
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [0.4.0] - 2026-12-05
+
+### Añadido
+- Servidor TCP con protocolo RESP2, compatible con `redis-cli` y `redis-benchmark`.
+- Comandos `PING`, `ECHO`, `GET`, `SET`, `DEL`, `EXISTS`, `MGET`, `MSET`, `RANGE`,
+  `INFO`, `STRATA.FLUSH`, `COMMAND` y `QUIT`, con *pipelining*.
+- Cliente interactivo `stratakv-cli`.
+
 ## [0.3.0] - 2026-12-05
 
 ### Añadido
@@ -26,6 +34,7 @@ el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Registro de escritura anticipada (WAL) con detección de colas dañadas.
 - Lotes de escritura atómicos.
 
+[0.4.0]: https://github.com/HugoDavidRS/stratakv/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/HugoDavidRS/stratakv/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/HugoDavidRS/stratakv/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/HugoDavidRS/stratakv/releases/tag/v0.1.0
