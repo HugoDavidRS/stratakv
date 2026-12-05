@@ -14,6 +14,8 @@ add_executable(stratakv_tests
   status_test.cc
   coding_test.cc
   crc32c_test.cc
+  skiplist_test.cc
+  memtable_test.cc
 )
 target_include_directories(stratakv_tests PRIVATE ${PROJECT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(stratakv_tests PRIVATE stratakv GTest::gtest_main stratakv_warnings)

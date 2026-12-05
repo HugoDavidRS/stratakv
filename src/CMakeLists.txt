@@ -4,6 +4,7 @@ add_library(stratakv
   util/crc32c.cc
   util/file.cc
   util/status.cc
+  memtable/memtable.cc
 )
 add_library(stratakv::stratakv ALIAS stratakv)
 
