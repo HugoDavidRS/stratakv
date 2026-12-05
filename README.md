@@ -12,8 +12,8 @@ LevelDB y RocksDB.
 - [x] Memtable sobre skiplist concurrente
 - [x] Registro de escritura anticipada (WAL) y lotes atómicos
 - [x] SSTables con filtro de Bloom y caché de bloques
-- [ ] Motor completo: flush, compactación por niveles y recuperación
-- [ ] Benchmarks
+- [x] Motor completo: flush, compactación por niveles y recuperación
+- [x] Benchmarks
 - [ ] Servidor compatible con redis-cli (RESP2)
 
 ## Compilar y probar
@@ -26,6 +26,27 @@ cmake --preset debug
 cmake --build --preset debug
 ctest --preset debug
 ```
+
+## Uso como biblioteca
+
+```cpp
+#include "stratakv/db.h"
+
+stratakv::Options options;
+options.create_if_missing = true;
+std::unique_ptr<stratakv::DB> db;
+auto s = stratakv::DB::Open(options, "datos", &db);
+s = db->Put({}, "clave", "valor");
+std::string valor;
+s = db->Get({}, "clave", &valor);
+```
+
+## Rendimiento
+
+![Gráfica de rendimiento](docs/img/rendimiento.png)
+
+1 000 000 de claves de 16 B con valores de 100 B, un hilo. Linux x86-64,
+4 vCPU, GCC 13, Release. Detalle en [docs/bench/salida.txt](docs/bench/salida.txt).
 
 ## Licencia
 
