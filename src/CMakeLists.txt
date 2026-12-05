@@ -33,6 +33,7 @@ target_compile_features(stratakv PUBLIC cxx_std_20)
 add_library(stratakv_server
   server/commands.cc
   server/resp.cc
+  server/server.cc
   server/socket.cc
 )
 target_include_directories(stratakv_server PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
