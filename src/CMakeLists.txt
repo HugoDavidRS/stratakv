@@ -7,6 +7,8 @@ add_library(stratakv
   memtable/memtable.cc
   wal/log_reader.cc
   wal/log_writer.cc
+  table/block.cc
+  table/block_builder.cc
   db/write_batch.cc
 )
 add_library(stratakv::stratakv ALIAS stratakv)
