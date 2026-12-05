@@ -1,0 +1,10 @@
+add_library(stratakv
+  util/status.cc
+)
+add_library(stratakv::stratakv ALIAS stratakv)
+
+target_include_directories(stratakv
+  PUBLIC  ${PROJECT_SOURCE_DIR}/include
+  PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(stratakv PUBLIC Threads::Threads PRIVATE stratakv_warnings)
+target_compile_features(stratakv PUBLIC cxx_std_20)

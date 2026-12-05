@@ -1,0 +1,12 @@
+/build*/
+/out/
+/.vs/
+/.vscode/
+/.idea/
+/CMakeUserPresets.json
+/compile_commands.json
+*.swp
+.DS_Store
+/stratakv-data/
+/datos/
+__pycache__/
