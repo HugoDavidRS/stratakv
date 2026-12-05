@@ -14,6 +14,8 @@ add_library(stratakv
   table/format.cc
   table/table.cc
   table/table_builder.cc
+  db/db_impl.cc
+  db/db_iter.cc
   db/merging_iterator.cc
   db/table_cache.cc
   db/version.cc
