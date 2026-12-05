@@ -117,3 +117,27 @@ jobs:
           name: cobertura
           path: cobertura
           retention-days: 7
+
+  docker:
+    name: Imagen de Docker
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t stratakv:ci .
+      - run: sudo apt-get update && sudo apt-get install -y redis-tools
+      - name: Prueba de humo con redis-cli
+        run: |
+          docker run -d --name skv -p 6380:6380 stratakv:ci
+          for i in $(seq 1 20); do redis-cli -p 6380 PING && break; sleep 0.5; done
+          test "$(redis-cli -p 6380 SET ciudad Querétaro)" = "OK"
+          test "$(redis-cli -p 6380 GET ciudad)" = "Querétaro"
+          test "$(redis-cli -p 6380 DEL ciudad)" = "1"
+          test "$(redis-cli -p 6380 EXISTS ciudad)" = "0"
+          docker restart skv
+          for i in $(seq 1 20); do redis-cli -p 6380 PING && break; sleep 0.5; done
+          redis-cli -p 6380 SET persistente si
+          docker restart skv
+          for i in $(seq 1 20); do redis-cli -p 6380 PING && break; sleep 0.5; done
+          test "$(redis-cli -p 6380 GET persistente)" = "si"
+      - if: always()
+        run: docker logs skv || true
