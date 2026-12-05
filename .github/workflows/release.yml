@@ -1,0 +1,47 @@
+name: Binarios del release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  binarios:
+    name: ${{ matrix.nombre }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            nombre: linux-x86_64
+          - os: windows-latest
+            nombre: windows-x86_64
+          - os: macos-latest
+            nombre: macos-arm64
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compilar
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSTRATAKV_BUILD_TESTS=OFF
+          cmake --build build --config Release --parallel
+          cmake --install build --config Release --prefix paquete
+      - name: Empaquetar
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          carpeta="stratakv-${TAG}-${{ matrix.nombre }}"
+          mkdir "$carpeta"
+          cp paquete/bin/* README.md LICENSE "$carpeta"/
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            7z a "$carpeta.zip" "$carpeta" > /dev/null
+            archivo="$carpeta.zip"
+          else
+            tar -czf "$carpeta.tar.gz" "$carpeta"
+            archivo="$carpeta.tar.gz"
+          fi
+          gh release upload "$TAG" "$archivo" --clobber
