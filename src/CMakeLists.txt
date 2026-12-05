@@ -32,6 +32,7 @@ target_compile_features(stratakv PUBLIC cxx_std_20)
 # Servidor RESP: protocolo, sockets y comandos.
 add_library(stratakv_server
   server/resp.cc
+  server/socket.cc
 )
 target_include_directories(stratakv_server PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(stratakv_server PUBLIC STRATAKV_VERSION="${PROJECT_VERSION}")
