@@ -31,6 +31,7 @@ target_compile_features(stratakv PUBLIC cxx_std_20)
 
 # Servidor RESP: protocolo, sockets y comandos.
 add_library(stratakv_server
+  server/commands.cc
   server/resp.cc
   server/socket.cc
 )

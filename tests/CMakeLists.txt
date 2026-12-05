@@ -30,6 +30,7 @@ add_executable(stratakv_tests
   concurrency_test.cc
   model_test.cc
   resp_test.cc
+  commands_test.cc
 )
 target_include_directories(stratakv_tests PRIVATE ${PROJECT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(stratakv_tests PRIVATE stratakv stratakv_server GTest::gtest_main stratakv_warnings)
