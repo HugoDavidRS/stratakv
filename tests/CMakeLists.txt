@@ -27,6 +27,8 @@ add_executable(stratakv_tests
   db_test.cc
   recovery_test.cc
   compaction_test.cc
+  concurrency_test.cc
+  model_test.cc
 )
 target_include_directories(stratakv_tests PRIVATE ${PROJECT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(stratakv_tests PRIVATE stratakv GTest::gtest_main stratakv_warnings)
