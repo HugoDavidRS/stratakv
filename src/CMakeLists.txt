@@ -9,6 +9,7 @@ add_library(stratakv
   wal/log_writer.cc
   table/block.cc
   table/block_builder.cc
+  table/block_cache.cc
   table/bloom.cc
   db/write_batch.cc
 )
