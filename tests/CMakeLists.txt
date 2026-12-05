@@ -20,6 +20,7 @@ add_executable(stratakv_tests
   wal_test.cc
   bloom_test.cc
   block_test.cc
+  table_test.cc
   block_cache_test.cc
 )
 target_include_directories(stratakv_tests PRIVATE ${PROJECT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})

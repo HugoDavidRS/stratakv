@@ -11,6 +11,9 @@ add_library(stratakv
   table/block_builder.cc
   table/block_cache.cc
   table/bloom.cc
+  table/format.cc
+  table/table.cc
+  table/table_builder.cc
   db/write_batch.cc
 )
 add_library(stratakv::stratakv ALIAS stratakv)
