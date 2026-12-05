@@ -1,5 +1,13 @@
 add_library(stratakv
+  util/arena.cc
+  util/coding.cc
+  util/crc32c.cc
+  util/file.cc
   util/status.cc
+  memtable/memtable.cc
+  wal/log_reader.cc
+  wal/log_writer.cc
+  db/write_batch.cc
 )
 add_library(stratakv::stratakv ALIAS stratakv)
 
