@@ -16,6 +16,7 @@ add_executable(stratakv_tests
   crc32c_test.cc
   skiplist_test.cc
   memtable_test.cc
+  write_batch_test.cc
   wal_test.cc
 )
 target_include_directories(stratakv_tests PRIVATE ${PROJECT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})
