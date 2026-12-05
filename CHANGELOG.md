@@ -3,6 +3,14 @@
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [0.3.0] - 2026-12-05
+
+### Añadido
+- Motor completo: `DB::Open`, `Put`, `Delete`, `Write`, `Get`, iteradores y `Flush`.
+- Flush en segundo plano, compactación por niveles y control de escrituras.
+- MANIFEST atómico, recuperación ante caídas y bloqueo del directorio.
+- `stratakv-bench` y gráfica de resultados.
+
 ## [0.2.0] - 2026-12-05
 
 ### Añadido
@@ -18,5 +26,6 @@ el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Registro de escritura anticipada (WAL) con detección de colas dañadas.
 - Lotes de escritura atómicos.
 
+[0.3.0]: https://github.com/HugoDavidRS/stratakv/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/HugoDavidRS/stratakv/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/HugoDavidRS/stratakv/releases/tag/v0.1.0

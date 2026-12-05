@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(stratakv VERSION 0.2.0 DESCRIPTION "Motor clave-valor con árbol LSM" LANGUAGES CXX)
+project(stratakv VERSION 0.3.0 DESCRIPTION "Motor clave-valor con árbol LSM" LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
