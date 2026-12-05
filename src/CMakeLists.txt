@@ -2,6 +2,7 @@ add_library(stratakv
   util/arena.cc
   util/coding.cc
   util/crc32c.cc
+  util/file.cc
   util/status.cc
 )
 add_library(stratakv::stratakv ALIAS stratakv)
