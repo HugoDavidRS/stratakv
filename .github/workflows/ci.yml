@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  formato:
+    name: Formato (clang-format)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Revisar formato
+        run: |
+          git ls-files '*.cc' '*.h' | xargs clang-format-18 --dry-run --Werror
+
+  linux:
+    name: Linux (${{ matrix.compilador }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compilador: gcc
+            cxx: g++-13
+          - compilador: clang
+            cxx: clang++-18
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - run: cmake --preset debug
+      - run: cmake --build --preset debug
+      - run: ctest --preset debug
+
+  sanitizadores:
+    name: Linux (${{ matrix.preset }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [asan, tsan]
+    env:
+      CXX: g++-13
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      # ThreadSanitizer no soporta la entropía de ASLR por defecto de Ubuntu 24.04.
+      - run: sudo sysctl vm.mmap_rnd_bits=28
+      - run: cmake --preset ${{ matrix.preset }}
+      - run: cmake --build --preset ${{ matrix.preset }}
+      - run: ctest --preset ${{ matrix.preset }}
+
+  windows:
+    name: Windows (MSVC)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -S . -B build -DSTRATAKV_WERROR=ON
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure --parallel 4
+
+  macos:
+    name: macOS (Apple Clang)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install ninja
+      - run: cmake --preset debug
+      - run: cmake --build --preset debug
+      - run: ctest --preset debug
+
+  clang-tidy:
+    name: Análisis estático (clang-tidy)
+    runs-on: ubuntu-24.04
+    env:
+      CXX: clang++-18
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build clang-tidy-18
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DSTRATAKV_BUILD_TESTS=OFF
+      - name: clang-tidy sobre src y tools
+        run: |
+          git ls-files 'src/*.cc' 'tools/*.cc' \
+            | xargs -P 4 -n 4 clang-tidy-18 -p build --quiet
+
+  cobertura:
+    name: Cobertura
+    runs-on: ubuntu-24.04
+    env:
+      CXX: g++-13
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build && pipx install gcovr
+      - run: >
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DSTRATAKV_BUILD_TOOLS=OFF
+          -DCMAKE_CXX_FLAGS=--coverage
+      - run: cmake --build build
+      - run: ctest --test-dir build --output-on-failure --parallel 4
+      - name: Reporte
+        run: |
+          gcovr --root . --filter src/ --gcov-executable gcov-13 \
+            --gcov-ignore-parse-errors negative_hits.warn_once_per_file \
+            --txt --html-details cobertura/index.html --print-summary \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cobertura
+          path: cobertura
+          retention-days: 7
