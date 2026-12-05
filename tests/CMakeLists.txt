@@ -25,6 +25,7 @@ add_executable(stratakv_tests
   merging_iterator_test.cc
   manifest_test.cc
   db_test.cc
+  recovery_test.cc
   compaction_test.cc
 )
 target_include_directories(stratakv_tests PRIVATE ${PROJECT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})
