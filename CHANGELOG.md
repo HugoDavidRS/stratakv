@@ -3,6 +3,14 @@
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [1.0.0] - 2026-12-05
+
+### Añadido
+- Imagen de Docker con usuario sin privilegios y volumen en `/data`.
+- Binarios para Linux, Windows y macOS en cada release.
+- Documento de diseño con los formatos en disco (`docs/diseno.md`).
+- CI con análisis estático, cobertura y prueba de humo de la imagen con `redis-cli`.
+
 ## [0.4.0] - 2026-12-05
 
 ### Añadido
@@ -34,6 +42,7 @@ el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - Registro de escritura anticipada (WAL) con detección de colas dañadas.
 - Lotes de escritura atómicos.
 
+[1.0.0]: https://github.com/HugoDavidRS/stratakv/compare/v0.4.0...v1.0.0
 [0.4.0]: https://github.com/HugoDavidRS/stratakv/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/HugoDavidRS/stratakv/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/HugoDavidRS/stratakv/compare/v0.1.0...v0.2.0
