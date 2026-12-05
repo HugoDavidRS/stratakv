@@ -28,3 +28,14 @@ target_include_directories(stratakv
   PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(stratakv PUBLIC Threads::Threads PRIVATE stratakv_warnings)
 target_compile_features(stratakv PUBLIC cxx_std_20)
+
+# Servidor RESP: protocolo, sockets y comandos.
+add_library(stratakv_server
+  server/resp.cc
+)
+target_include_directories(stratakv_server PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(stratakv_server PUBLIC STRATAKV_VERSION="${PROJECT_VERSION}")
+target_link_libraries(stratakv_server PUBLIC stratakv PRIVATE stratakv_warnings)
+if(WIN32)
+  target_link_libraries(stratakv_server PUBLIC ws2_32)
+endif()
