@@ -26,7 +26,8 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo",
-        "STRATAKV_SANITIZE": "address;undefined"
+        "STRATAKV_SANITIZE": "address;undefined",
+        "STRATAKV_BUILD_TOOLS": "OFF"
       }
     },
     {
@@ -35,7 +36,8 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo",
-        "STRATAKV_SANITIZE": "thread"
+        "STRATAKV_SANITIZE": "thread",
+        "STRATAKV_BUILD_TOOLS": "OFF"
       }
     }
   ],

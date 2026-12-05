@@ -11,6 +11,7 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 option(STRATAKV_BUILD_TESTS "Compilar las pruebas" ON)
+option(STRATAKV_BUILD_TOOLS "Compilar servidor, cliente y benchmark" ON)
 option(STRATAKV_WERROR "Tratar las advertencias como errores" OFF)
 set(STRATAKV_SANITIZE "" CACHE STRING "Sanitizadores: address;undefined o thread")
 
@@ -39,6 +40,10 @@ endif()
 find_package(Threads REQUIRED)
 
 add_subdirectory(src)
+
+if(STRATAKV_BUILD_TOOLS)
+  add_subdirectory(tools)
+endif()
 
 if(STRATAKV_BUILD_TESTS)
   enable_testing()
