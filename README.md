@@ -11,7 +11,7 @@ LevelDB y RocksDB.
 - [x] Codificación binaria, CRC32C y archivos multiplataforma
 - [x] Memtable sobre skiplist concurrente
 - [x] Registro de escritura anticipada (WAL) y lotes atómicos
-- [ ] SSTables con filtro de Bloom y caché de bloques
+- [x] SSTables con filtro de Bloom y caché de bloques
 - [ ] Motor completo: flush, compactación por niveles y recuperación
 - [ ] Benchmarks
 - [ ] Servidor compatible con redis-cli (RESP2)

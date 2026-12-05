@@ -18,6 +18,11 @@ add_executable(stratakv_tests
   memtable_test.cc
   write_batch_test.cc
   wal_test.cc
+  bloom_test.cc
+  block_test.cc
+  table_test.cc
+  block_cache_test.cc
+  merging_iterator_test.cc
 )
 target_include_directories(stratakv_tests PRIVATE ${PROJECT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(stratakv_tests PRIVATE stratakv GTest::gtest_main stratakv_warnings)
